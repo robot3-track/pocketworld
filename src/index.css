@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+:root {
+  --bg-cream: #FAF6F0;
+  --bg-cream-deep: #F2EBE0;
+  --ink: #4A3A31;
+  --ink-muted: #7A6558;
+  --cork: #C88A5B;
+  --terracotta: #D47A5A;
+  --sage: #7BA07C;
+  --sun: #F7C948;
+  --sky: #7FBEE2;
+  --card-surface: #FFFDF9;
+  --border-soft: #E5D9CA;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    color: var(--ink);
+    background-color: var(--bg-cream);
+    background-image:
+      radial-gradient(circle at 18% 12%, rgba(253, 228, 155, 0.28) 0%, transparent 42%),
+      radial-gradient(circle at 86% 20%, rgba(207, 232, 246, 0.34) 0%, transparent 45%),
+      radial-gradient(circle at 50% 95%, rgba(203, 224, 185, 0.26) 0%, transparent 48%),
+      radial-gradient(rgba(122, 101, 88, 0.065) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: "Fraunces", ui-serif, Georgia, serif;
+  font-variation-settings: "SOFT" 100, "WONK" 0;
+}
+
+.toy-switch {
+  transition:
+    transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+.toy-switch:active {
+  transform: translateY(3px) !important;
+}
+
+.toy-button {
+  transition:
+    transform 120ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 120ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.toy-button:active {
+  transform: translateY(2px);
+}
+
+@keyframes gentle-bob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+@keyframes mood-pop {
+  0% {
+    transform: scale(0.92);
+  }
+  65% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-mood-pop {
+  animation: mood-pop 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-gentle-bob {
+  animation: gentle-bob 3.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-mood-pop,
+  .animate-gentle-bob {
+    animation: none;
+  }
+  .toy-switch,
+  .toy-button {
+    transition: none;
+  }
+}
